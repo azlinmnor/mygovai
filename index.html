@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Adoption Advisor — No-Build Demo (LFA)</title>
+<style>
+  :root { --maxw: 880px; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; margin:0; padding:24px; background:#f7f7fb; color:#111; }
+  .wrap { max-width:var(--maxw); margin:0 auto; background:#fff; padding:24px; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+  h1 { font-size:24px; margin:0 0 8px; }
+  h2 { font-size:20px; margin:24px 0 8px; }
+  label { display:block; font-size:18px; font-weight:600; margin-bottom:4px; }
+  .desc { font-size:13px; color:#555; margin:0 0 8px; }
+  .row { margin-bottom:18px; }
+  .val { font-size:18px; margin:4px 0; }
+  input[type="text"], input[type="number"] { width:100%; font-size:18px; padding:10px 12px; border:1px solid #d0d0d7; border-radius:10px; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+  button { font-size:18px; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; }
+  .btn-primary { background:#2563eb; color:#fff; }
+  .btn-secondary { background:#4338ca; color:#fff; }
+  .panel { background:#fafafa; border:1px solid #e6e6ee; padding:12px; border-radius:10px; }
+  .panel pre, .prewrap { white-space:pre-wrap; }
+  .panel .maintitle { font-weight:700; font-size:20px; margin-bottom:6px; }
+  .section { margin-top:12px; }
+  .subtitle { font-weight:700; }
+  .legend { display:flex; justify-content:space-between; gap:6px; font-size:14px; margin-top:6px; }
+  .legend.small { font-size:12px; }
+  .legend span { white-space:nowrap; }
+  .legend .l1{color:#ef4444;} .legend .l2{color:#f97316;} .legend .l3{color:#eab308;} .legend .l4{color:#16a34a;} .legend .l5{color:#059669;} .legend .l6{color:#3b82f6;} .legend .l7{color:#7c3aed;}
+  input[type=range]{ width:100%; height:14px; border-radius:999px; background:linear-gradient(to right, red, orange, yellow, green, #059669); outline:none; -webkit-appearance:none; appearance:none; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:20px; height:20px; background:#000; border:2px solid #fff; border-radius:50%; box-shadow:0 0 4px rgba(0,0,0,.6); cursor:pointer; }
+  input[type=range]::-moz-range-thumb{ width:20px; height:20px; background:#000; border:2px solid #fff; border-radius:50%; box-shadow:0 0 4px rgba(0,0,0,.6); cursor:pointer; }
+  .api { background:#f8fafc; border:1px solid #e5e7eb; padding:10px; border-radius:10px; }
+  .muted { color:#6b7280; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Organisation's Profile</h1>
+  <p class="desc">Please provide some basic information about your organisation.</p>
+
+  <div class="row">
+    <label for="orgName">Name of Organisation</label>
+    <p class="desc">Please state your name of organisation.</p>
+    <input id="orgName" type="text" placeholder="Enter organisation name" />
+  </div>
+  <div class="row">
+    <label for="staff">Staff Count</label>
+    <p class="desc">Please enter the total number of staff in your organisation.</p>
+    <input id="staff" type="number" placeholder="Enter staff count" />
+  </div>
+
+  <h2>Organisation's Acceptance and Use of AI</h2>
+  <p class="desc">Kindly provide the current perception on Artificial Intelligence (AI) to assess the readiness of AI adoption in your organisation.</p>
+
+  <div class="row">
+    <label>Performance Expectancy</label>
+    <p class="desc">My organisation believes AI can enhance productivity, efficiency, and the overall quality of your work in the public sector.</p>
+    <div class="val" id="val-performance">Selected Value: 3</div>
+    <input id="performance" type="range" min="1" max="5" value="3" />
+    <div class="legend">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Effort Expectancy</label>
+    <p class="desc">My organisation believes AI requires minimal effort or complexity as it is easy to use and user-friendly.</p>
+    <div class="val" id="val-effort">Selected Value: 3</div>
+    <input id="effort" type="range" min="1" max="5" value="3" />
+    <div class="legend">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Social Influence</label>
+    <p class="desc">My organisation believes that others' expectations (such as management, work peers, mentors, outside of work network) encourage the use of AI tools in the workplace.</p>
+    <div class="val" id="val-social">Selected Value: 3</div>
+    <input id="social" type="range" min="1" max="5" value="3" />
+    <div class="legend">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Facilitating Condition</label>
+    <p class="desc">My organisation provides the tools, training, and support systems to make it easier to implement and use AI in the workplace.</p>
+    <div class="val" id="val-facilitating">Selected Value: 3</div>
+    <input id="facilitating" type="range" min="1" max="5" value="3" />
+    <div class="legend">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+    </div>
+  </div>
+
+  <h2>Organisation's AI Literacy</h2>
+
+  <div class="row">
+    <label>Awareness</label>
+    <p class="desc">My organisation understands the concept of AI and its relevance to the public sector.</p>
+    <div class="val" id="val-awareness">Selected Value: 4</div>
+    <input id="awareness" type="range" min="1" max="7" value="4" />
+    <div class="legend small">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+      <span class="l6">6 - Extremely High</span>
+      <span class="l7">7 - Outstanding</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Usage</label>
+    <p class="desc">The employees in my organisation currently use AI in their work tasks.</p>
+    <div class="val" id="val-usage">Selected Value: 4</div>
+    <input id="usage" type="range" min="1" max="7" value="4" />
+    <div class="legend small">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+      <span class="l6">6 - Extremely High</span>
+      <span class="l7">7 - Outstanding</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Evaluation</label>
+    <p class="desc">My organisation has the capability to assess and evaluate AI applications and outcomes.</p>
+    <div class="val" id="val-evaluation">Selected Value: 4</div>
+    <input id="evaluation" type="range" min="1" max="7" value="4" />
+    <div class="legend small">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+      <span class="l6">6 - Extremely High</span>
+      <span class="l7">7 - Outstanding</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Ethics</label>
+    <p class="desc">My organisation is aware of the ethical implications and governance in AI use.</p>
+    <div class="val" id="val-ethics">Selected Value: 4</div>
+    <input id="ethics" type="range" min="1" max="7" value="4" />
+    <div class="legend small">
+      <span class="l1">1 - Very Low</span>
+      <span class="l2">2 - Low</span>
+      <span class="l3">3 - Moderate</span>
+      <span class="l4">4 - High</span>
+      <span class="l5">5 - Very High</span>
+      <span class="l6">6 - Extremely High</span>
+      <span class="l7">7 - Outstanding</span>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn-primary" id="btnSimple">Generate Simple Plan</button>
+    <button class="btn-secondary" id="btnLFA">Build Detailed Plan (LFA)</button>
+  </div>
+
+  <!-- Simple Plan -->
+  <div id="simpleOut" class="panel" style="display:none;">
+    <div class="maintitle">Advisor (Simple Plan):</div>
+    <div id="simpleSections"></div>
+  </div>
+
+  <!-- Detailed Plan -->
+  <div id="lfaOut" class="panel" style="display:none;">
+    <div class="maintitle">Advisor (Detailed LFA Plan):</div>
+    <div id="lfaSections"></div>
+  </div>
+
+  <!-- Optional Q&A (needs live API URL) -->
+  <div class="api" style="margin-top:16px;">
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+      <input id="apiUrl" placeholder="/api/ask  or  https://your-function.azurewebsites.net/api/ask" style="flex:1; padding:8px 10px; font-size:14px; border:1px solid #d1d5db; border-radius:8px;" />
+      <button id="btnAsk" class="btn-secondary">Ask</button>
+    </div>
+    <div class="muted">(Optional) Paste a live function URL for Q&A. If POST is blocked, the page will retry with GET using <code>?q=...&context=...</code>.</div>
+    <div id="qaErr" class="muted" style="color:#b91c1c; margin-top:6px;"></div>
+    <div id="qaOut" class="panel" style="display:none; margin-top:10px;">
+      <strong>Advisor (Q&A):</strong>
+      <div id="qaText" class="prewrap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Helpers
+  const level5 = (v) => (v <= 2 ? 'low' : v <= 3 ? 'medium' : 'high');
+  const level7 = (v) => (v <= 3 ? 'low' : v <= 5 ? 'medium' : 'high');
+
+  // Update "Selected Value" labels
+  ['performance','effort','social','facilitating','awareness','usage','evaluation','ethics']
+    .forEach(id => {
+      const input = document.getElementById(id);
+      const label = document.getElementById('val-' + id);
+      const update = () => { label.textContent = 'Selected Value: ' + input.value; };
+      input.addEventListener('input', update);
+      update();
+    });
+
+  // Render helpers
+  function renderSections(container, sections) {
+    container.innerHTML = '';
+    sections.forEach(s => {
+      const wrap = document.createElement('div');
+      wrap.className = 'section';
+      const title = document.createElement('div');
+      title.className = 'subtitle';
+      title.textContent = s.title;
+      const text = document.createElement('div');
+      text.className = 'prewrap';
+      text.textContent = s.text;
+      wrap.appendChild(title);
+      wrap.appendChild(text);
+      container.appendChild(wrap);
+    });
+  }
+
+  // Generate Simple Plan (ordered)
+  document.getElementById('btnSimple').addEventListener('click', () => {
+    const performance = +document.getElementById('performance').value;
+    const effort = +document.getElementById('effort').value;
+    const social = +document.getElementById('social').value;
+    const facilitating = +document.getElementById('facilitating').value;
+
+    const sections = [];
+
+    const perfText = level5(performance) === 'low'
+      ? 'Begin by briefing senior leadership on the concrete benefits of artificial intelligence. Select two or three high-value use cases where outcomes can be measured, such as reducing average service turnaround time or improving data accuracy. Define clear benefit statements and success indicators for each use case so everyone understands what improvement is expected and how it will be verified.'
+      : level5(performance) === 'medium'
+      ? 'Prioritise a short list of use cases using a simple benefits canvas that shows the current baseline, the target improvement, and who will benefit. Publish these expected gains to staff and align them with the organisation’s existing key performance indicators so teams can see how artificial intelligence supports day-to-day goals.'
+      : 'Communicate quick wins from earlier pilots in plain language and link the results to existing performance agreements. Expand the most successful pilots to additional units, while keeping the measurement approach consistent so progress remains visible and credible.';
+
+    const effortText = level5(effort) === 'low'
+      ? 'Make initial adoption easy. Provide beginner-friendly training, quick-start guides, and scheduled help sessions. Standardise user interfaces and sign-in processes so staff experience fewer steps and less confusion. Choose tools that are intuitive and require minimal configuration.'
+      : level5(effort) === 'medium'
+      ? 'Introduce role-based playbooks that show exactly how different job functions can use artificial intelligence. Offer short tutorial videos and a searchable Frequently Asked Questions page. Simplify access by reducing approval steps and ensuring single sign-on is available.'
+      : 'Maintain a responsive support desk with clear service targets. Publish best-practice templates and reusable prompts. Appoint and certify experienced users in each division to act as mentors who can assist colleagues at the point of need.';
+
+    const socialText = level5(social) === 'low'
+      ? 'Launch an internal communication campaign that explains why the organisation is adopting artificial intelligence and how staff can participate. Create a network of ‘AI champions’ drawn from different departments to provide peer support. Include adoption objectives in team plans so managers actively encourage participation.'
+      : level5(social) === 'medium'
+      ? 'Showcase early adopters through short demonstrations and sharing sessions. Recognise teams that document and share reusable prompts, workflows, and lessons learned, so positive examples spread across the organisation.'
+      : 'Sustain communities of practice that meet regularly to exchange methods and results. Publish monthly success stories and facilitate cross-agency knowledge exchanges to accelerate learning and reduce duplication.';
+
+    const facilText = level5(facilitating) === 'low'
+      ? 'Upgrade essential infrastructure and secure the right level of data access. Issue a clear policy for responsible use of artificial intelligence and set up a central catalogue for approved prompts, models, and datasets. Provide a support desk so staff always know where to ask for help.'
+      : level5(facilitating) === 'medium'
+      ? 'Strengthen security settings, automate user provisioning, and provide basic monitoring dashboards for usage and cost. Define escalation paths for incidents so risks are handled quickly and transparently.'
+      : 'Institutionalise governance by establishing formal roles, budget lines, and decision gates. Integrate artificial-intelligence metrics into regular operational reviews so leadership can track value and steer scaling decisions.';
+
+    sections.push(
+      { title: 'Performance Expectancy', text: perfText },
+      { title: 'Effort Expectancy', text: effortText },
+      { title: 'Social Influence', text: socialText },
+      { title: 'Facilitating Condition', text: facilText },
+      { title: 'AI Literacy', text:
+        'To strengthen organisational capability, run plain-language awareness sessions, deliver hands-on labs for real tasks, teach simple evaluation methods with baselines, and provide training on ethics, privacy, and bias. Offer tiered training (introductory, intermediate, and advanced), appoint champions in each unit, and include short refreshers during team meetings so knowledge spreads steadily.' },
+      { title: 'Suggested Tools and Technologies', text:
+        'Start with a secure enterprise chatbot for frequently asked questions and drafting, document summarisation and translation tools, speech-to-text for meetings, and process automation for repetitive back-office tasks. As capability grows, explore approved cloud services for model-as-a-service, low-code automation platforms, and open-source options for on-premise experimentation where required by policy.' }
+    );
+
+    // Show
+    document.getElementById('lfaOut').style.display = 'none';
+    const box = document.getElementById('simpleOut');
+    renderSections(document.getElementById('simpleSections'), sections);
+    box.style.display = 'block';
+  });
+
+  // Build Detailed Plan (LFA) — with main title + bold subtitles
+  document.getElementById('btnLFA').addEventListener('click', () => {
+    const orgName = document.getElementById('orgName').value || 'the organisation';
+    const performance = +document.getElementById('performance').value;
+    const effort = +document.getElementById('effort').value;
+    const social = +document.getElementById('social').value;
+    const facilitating = +document.getElementById('facilitating').value;
+
+    const perf = (v => v <= 2 ? 'low' : v <= 3 ? 'medium' : 'high')(performance);
+    const eff  = (v => v <= 2 ? 'low' : v <= 3 ? 'medium' : 'high')(effort);
+    const soc  = (v => v <= 2 ? 'low' : v <= 3 ? 'medium' : 'high')(social);
+    const fac  = (v => v <= 2 ? 'low' : v <= 3 ? 'medium' : 'high')(facilitating);
+
+    const perfLine = perf === 'low'
+      ? 'Performance Expectancy — We will brief senior leadership on the concrete benefits of artificial intelligence and develop a simple benefits case for two or three high-value use cases. Each use case will include a clearly documented baseline, a target improvement, and a statement of who benefits.'
+      : perf === 'medium'
+      ? 'Performance Expectancy — We will publish the expected gains for a short list of use cases and align those gains with the organisation’s key performance indicators, so staff can see how artificial intelligence supports day-to-day goals.'
+      : 'Performance Expectancy — We will communicate early wins in plain language and scale the most successful pilots to additional units, while keeping the measurement approach consistent so progress remains visible and credible.';
+
+    const effortLine = eff === 'low'
+      ? 'Effort Expectancy — We will provide beginner-friendly training, quick-start guides, and scheduled help sessions. We will standardise sign-in and user interfaces and choose intuitive tools that require minimal configuration.'
+      : eff === 'medium'
+      ? 'Effort Expectancy — We will publish role-based playbooks, short tutorial videos, and a searchable Frequently Asked Questions page. We will simplify access by enabling single sign-on and reducing approval steps.'
+      : 'Effort Expectancy — We will operate a responsive support desk with clear service level targets, publish best-practice templates and reusable prompts, and certify experienced users in each division to act as mentors.';
+
+    const socialLine = soc === 'low'
+      ? 'Social Influence — We will run an internal communication campaign that explains why the organisation is adopting artificial intelligence and how staff can participate. We will create a network of artificial-intelligence champions drawn from different departments and include adoption objectives in team plans so managers actively encourage participation.'
+      : soc === 'medium'
+      ? 'Social Influence — We will showcase early adopters through short demonstrations and sharing sessions. We will recognise teams that document and share reusable prompts, workflows, and lessons learned so positive examples spread across the organisation.'
+      : 'Social Influence — We will sustain communities of practice that meet regularly to exchange methods and results, publish monthly success stories, and facilitate cross-agency knowledge exchanges to accelerate learning and reduce duplication.';
+
+    const facilLine = fac === 'low'
+      ? 'Facilitating Condition — We will upgrade essential infrastructure and secure the right level of data access. We will issue a clear policy for the responsible use of artificial intelligence, set up a central catalogue for approved prompts, models, and datasets, and provide a support desk so staff always know where to ask for help.'
+      : fac === 'medium'
+      ? 'Facilitating Condition — We will strengthen security settings, automate user provisioning, provide monitoring dashboards for usage and cost, and define incident escalation paths so risks are handled quickly and transparently.'
+      : 'Facilitating Condition — We will institutionalise governance by establishing formal roles, budget lines, and decision gates. We will integrate artificial-intelligence metrics into regular operational reviews so leadership can track value and steer scaling decisions.';
+
+    const sections = [
+      { title: 'GOAL (Impact)', text: `Improve citizen services and public trust by responsibly adopting artificial intelligence (AI) across ${orgName}.` },
+      { title: 'PURPOSE (Outcome)', text: 'Within six to twelve months, pilot and institutionalise artificial intelligence in priority processes to achieve measurable improvements in efficiency and quality.' },
+      { title: 'OUTPUTS', text:
+        'Output 1: Leadership and governance are in place, including a formal policy, clearly defined roles, and proportionate risk controls.\n' +
+        'Output 2: Workforce artificial intelligence literacy is improved, covering awareness, practical usage, and ethics.\n' +
+        'Output 3: Priority artificial-intelligence use cases are piloted and independently evaluated.\n' +
+        'Output 4: Infrastructure and data readiness are established to support secure and reliable operation.' },
+      { title: 'KEY ACTIVITIES', text:
+        'For Output 1, issue a policy for responsible use of artificial intelligence and an ethics guideline, define a clear responsibility matrix for roles and decision rights, and establish an approval process for new use cases.\n' +
+        'For Output 2, deliver tiered training (introductory, intermediate, and advanced), set up a champions network, and operate a help desk so staff receive timely assistance.\n' +
+        'For Output 3, select two to three priority use cases, document baselines and success metrics before starting, run time-boxed pilots, and evaluate and publish the results.\n' +
+        'For Output 4, secure the necessary data access, deploy the required tools, and implement monitoring and cost governance.' },
+      { title: 'ADAPTIVE FOCUS (based on your inputs)', text: `${perfLine}\n${effortLine}\n${socialLine}\n${facilLine}` },
+      { title: 'KEY PERFORMANCE INDICATORS AND MEANS OF VERIFICATION', text:
+        '- The proportion of staff who complete training, verified through learning management system records.\n' +
+        '- The number of champions appointed, verified through human resources memoranda.\n' +
+        '- The number of pilots launched and the proportion that meet their target outcomes, verified through pilot reports.\n' +
+        '- The average reduction in service time and the reduction in error rates, verified through operational dashboards.\n' +
+        '- The rate of policy adoption, the number of completed data protection impact assessments, and the compliance audit pass rate, verified through audit logs.' },
+      { title: 'TIMELINE (suggested)', text:
+        'Months 0–3: Establish policy and awareness, select use cases, and address infrastructure gaps.\n' +
+        'Months 3–6: Build pilots, conduct training, and complete evaluation.\n' +
+        'Months 6–12: Scale successful approaches and institutionalise them, integrating metrics into routine reviews.' },
+      { title: 'RISKS AND ASSUMPTIONS', text:
+        '- Key risks include data quality and access, procurement lead times, and staff resistance to change.\n' +
+        '- This plan assumes active leadership sponsorship and a minimum level of funding are available.' },
+    ];
+
+    // Show
+    document.getElementById('simpleOut').style.display = 'none';
+    renderSections(document.getElementById('lfaSections'), sections);
+    document.getElementById('lfaOut').style.display = 'block';
+  });
+
+  // Optional Ask (real GPT via your backend). Paste API URL then click Ask.
+  document.getElementById('btnAsk').addEventListener('click', async () => {
+    const qaErr = document.getElementById('qaErr');
+    qaErr.textContent = '';
+    const apiUrl = document.getElementById('apiUrl').value || '/api/ask';
+    const question = prompt('Type your question for the Advisor:');
+    if (!question) return;
+
+    const context = {
+      orgName: document.getElementById('orgName').value,
+      staffCount: document.getElementById('staff').value,
+      utAut: {
+        performance: +document.getElementById('performance').value,
+        effort: +document.getElementById('effort').value,
+        social: +document.getElementById('social').value,
+        facilitating: +document.getElementById('facilitating').value,
+      },
+      literacy: {
+        awareness: +document.getElementById('awareness').value,
+        usage: +document.getElementById('usage').value,
+        evaluation: +document.getElementById('evaluation').value,
+        ethics: +document.getElementById('ethics').value,
+      },
+    };
+
+    try {
+      // Try POST
+      let res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, context }),
+      });
+
+      // Fallback to GET if needed
+      if (!res.ok) {
+        const text = await res.text();
+        const looksLikeAzureXml = text.includes('UnsupportedHttpVerb') || text.trim().startsWith('<?xml');
+        if (res.status === 405 || looksLikeAzureXml) {
+          const u = new URL(apiUrl, window.location.origin);
+          const ctx64 = btoa(unescape(encodeURIComponent(JSON.stringify(context))));
+          u.searchParams.set('q', question);
+          u.searchParams.set('context', ctx64);
+          res = await fetch(u.toString(), { method: 'GET' });
+        } else {
+          throw new Error(text || `Request failed with ${res.status}`);
+        }
+      }
+
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        const text = await res.text();
+        throw new Error(text || 'Endpoint did not return JSON.');
+      }
+
+      const data = await res.json();
+      document.getElementById('qaText').textContent = data.answer || '';
+      document.getElementById('qaOut').style.display = 'block';
+    } catch (e) {
+      qaErr.textContent = e.message || 'Failed to contact API. Please set up a backend or change the API URL.';
+    }
+  });
+</script>
+</body>
+</html>
